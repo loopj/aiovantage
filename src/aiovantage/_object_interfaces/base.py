@@ -21,6 +21,7 @@ T = TypeVar("T")
 _LEGACY_REPLIES = {
     "Load.GetLevel": "R:GETLOAD",
     "Load.SetLevel": "R:LOAD",
+    "Load.Ramp": "R:RAMPLOAD",
     "Task.GetState": "R:GETTASK",
 }
 
