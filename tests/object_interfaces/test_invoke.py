@@ -173,6 +173,20 @@ async def test_set_level_accepts_reply(reply: str) -> None:
 @pytest.mark.parametrize(
     "reply",
     [
+        pytest.param("R:INVOKE 141 0 Load.Ramp 6 0 100.000", id="modern"),
+        # Older firmware answers INVOKE with the legacy RAMPLOAD reply
+        pytest.param("R:RAMPLOAD 141 100.000 0.000", id="legacy"),
+    ],
+)
+async def test_ramp_accepts_reply(reply: str) -> None:
+    load = make(LoadInterface, 141, "INVOKE 141 Load.Ramp 6 0 100", reply)
+
+    await load.ramp(LoadInterface.RampType.Fixed, 0, 100)
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
         pytest.param("R:INVOKE 448", id="too-short"),
         pytest.param("R:GETLOAD 999 100.000", id="wrong-vid"),
         pytest.param("R:GETTASK 448 1", id="wrong-legacy-command"),
